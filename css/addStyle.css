@@ -1,0 +1,243 @@
+@charset "UTF-8";
+
+/* ---------- About me ---------- */
+.aboutBlock {
+	margin-top: 2.5rem;
+}
+
+.aboutBlock h3 {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.careerTotal {
+	font-size: 1rem;
+	font-weight: 400;
+	color: #6c757d;
+}
+
+.aboutList {
+	list-style: none;
+	padding-left: 0;
+	margin-bottom: 0;
+	font-size: 1.05rem;
+	line-height: 1.9;
+}
+
+/* ---------- Skills ---------- */
+.divImg {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.divImg > img {
+	width: 150px;
+	height: 130px;
+	object-fit: contain;
+}
+
+@media (max-width: 575.98px) {
+	.divImg > img {
+		width: 90px;
+		height: 80px;
+	}
+}
+
+/* ---------- Project 카드 (로고 영역) ---------- */
+.projectThumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 180px;
+	padding: 1.5rem;
+	background: #fff;
+}
+
+.projectThumb img {
+	max-width: 80%;
+	max-height: 90px;
+	object-fit: contain;
+}
+
+.thumbText {
+	font-size: 2.2rem;
+	line-height: 1.2;
+	color: #212529;
+	text-align: center;
+}
+
+.thumbText small {
+	display: block;
+	font-size: 1rem;
+	color: #6c757d;
+}
+
+/* ---------- 모달 ---------- */
+.modal-content {
+	width: 50%;
+}
+
+@media (max-width: 1199.98px) {
+	.modal-content {
+		width: 90% !important;
+	}
+}
+
+.close-modal img {
+	width: 70%;
+}
+
+.mxHeight825 {
+	max-height: 825px;
+}
+
+.overflowAuto {
+	overflow: auto;
+}
+
+.modalLogo img {
+	width: 50%;
+	max-width: 300px;
+}
+
+.siteLink a {
+	color: #212529;
+	text-decoration: underline;
+}
+
+.siteLink a:hover {
+	color: #ffc800;
+}
+
+.textLeft {
+	text-align: left;
+}
+
+.textLeft > li {
+	margin-bottom: 1rem;
+}
+
+.textLeft > li > p {
+	margin-bottom: 0.2rem !important;
+}
+
+.strongText {
+	color: #d63384;
+	font-weight: 700;
+}
+
+/* ---------- 모달 이미지 슬라이더 ---------- */
+.slider {
+	position: relative;
+	width: 100%;
+	max-width: 40rem;
+	aspect-ratio: 16 / 10;
+	margin: 0 auto;
+	overflow: hidden;
+	background: #f1f3f5;
+	border-radius: 0.5rem;
+}
+
+.portfolio-modal .modal-content .slider img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: contain;
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+
+.portfolio-modal .modal-content .slider img.active {
+	opacity: 1;
+}
+
+.sliderBtn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(33, 37, 41, 0.55);
+	color: #fff;
+	font-size: 1.6rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.sliderBtn:hover {
+	background: rgba(33, 37, 41, 0.85);
+}
+
+.sliderBtn.prev {
+	left: 0.5rem;
+}
+
+.sliderBtn.next {
+	right: 0.5rem;
+}
+
+.sliderDots {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0.75rem 0 1.5rem;
+}
+
+.sliderDots button {
+	width: 0.6rem;
+	height: 0.6rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #ced4da;
+	cursor: pointer;
+}
+
+.sliderDots button.active {
+	background: #ffc800;
+}
+
+/* ---------- 스크롤바 ---------- */
+.overflowAuto::-webkit-scrollbar,
+body::-webkit-scrollbar {
+	width: 8px;
+}
+
+.overflowAuto::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+	background: #ffc800;
+	border-radius: 10px;
+}
+
+.overflowAuto::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+	background: rgba(33, 122, 244, .1);
+}
+
+/* 로고 원본 여백 차이 보정 */
+.projectThumb img.thumbLg {
+	max-height: 150px;
+}
+
+.projectThumb img.thumbSm {
+	max-height: 60px;
+}
+
+/* 솔루션 → 사업 흐름 안내 문구 */
+.projectFlow {
+	padding: 0.9rem 1rem;
+	background: #fff8e1;
+	border-left: 4px solid #ffc800;
+	border-radius: 0.25rem;
+	line-height: 1.7;
+}

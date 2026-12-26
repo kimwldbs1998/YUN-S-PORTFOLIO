@@ -1,909 +1,243 @@
 <!DOCTYPE html>
-<html lang="ko">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="웹 개발자 김지윤의 포트폴리오 - 경력, 기술 스택, 프로젝트 소개" />
-        <meta name="author" content="김지윤" />
-        <title>YUN - PORTFOLIO</title>
-        <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" crossorigin="anonymous"></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
-        <!-- 20240902 스타일 추가 -->
-        <link href="css/addStyle.css" rel="stylesheet" />
-    </head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김지윤 포트폴리오</title><meta name="description" content="웹 개발자 김지윤의 포트폴리오 - 경력, 기술 스택, 프로젝트 소개"><link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--tint:#e3e9f5;--ink:#1c2940;--pale:#f4f7fc;--bar:#8fa5cb;--point:#1f3b6b;--soft:#525f78;--line:#d6deec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+img{max-width:100%;display:block}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--point);outline-offset:3px}nav :focus-visible,footer :focus-visible{outline-color:#fff}
+h1,h2{margin:0;font-weight:800;line-height:1.12;letter-spacing:-.035em}
+h2{font-size:clamp(24px,2.4vw,30px)}
+nav{position:sticky;top:0;z-index:5;background:var(--point);color:#fff;display:flex;align-items:center;gap:clamp(14px,3vw,36px);padding:0 max(5vw,16px,calc(50vw - 620px));min-height:60px;font-weight:600}
+nav b{margin-right:auto;font-weight:800}nav a{text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline}
+.hero{background:var(--tint);padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(40px,6vw,80px)}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,23vw,300px);gap:clamp(32px,6vw,96px);align-items:center}
+.hero .say{display:grid;gap:36px}
+.hero h1{font-size:clamp(32px,3.8vw,48px);line-height:1.15}
+.hero .lead{max-width:36em;margin:14px 0 0}.hero h1+.lead{font-size:clamp(16px,1.3vw,18px);font-weight:650;line-height:1.5;margin-top:20px}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:12px}
+dl{display:flex;flex-wrap:wrap;gap:16px 48px;margin:0}dt{font-size:13px}dd{margin:0;font-size:clamp(19px,1.7vw,22px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.band{padding:clamp(48px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.gantt{list-style:none;margin:40px 0 0;padding:0}
+.gantt button,.axis{width:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 150px;gap:24px;align-items:center;text-align:left}
+.gantt button{background:none;border:0;border-top:1px solid var(--line);padding:10px 0;min-height:48px}
+.gn{font-weight:600;line-height:1.4}.gp{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.gt{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%)}
+.gt i{position:absolute;inset-block:0;background:var(--bar);border-radius:3px}.gt i.plan{background:var(--point)}
+.gantt button:hover .gn{color:var(--point)}.gantt button:hover i{background:var(--point)}
+.axis{font-size:13px;color:var(--soft);margin-top:40px}.axis div{display:grid;grid-template-columns:repeat(8,1fr)}.axis+.gantt{margin-top:8px}
+.pale code{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.f{display:flex;flex-wrap:wrap;gap:8px}.f button{background:#fff;border:1px solid #b9c5dc;border-radius:99px;min-height:44px;padding:0 18px}.f [aria-pressed=true]{background:var(--point);border-color:var(--point);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;margin-top:48px}
+article{grid-column:span 3}article.txt:first-child{grid-column:1/-1}.txt:first-child .tech{display:none}.txt:first-child button{min-height:210px;background:var(--tint);border-color:#c3d0e8}.txt:first-child :is(.meta,.tech,.cl){color:#4b5872}article[hidden]{display:none}
+article button{width:100%;height:100%;background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;align-items:stretch}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#fff;border:1px solid var(--line);margin-bottom:20px}.shot img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+article button:hover img{transform:scale(1.03)}article button:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.txt button{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:24px;min-height:250px}
+.meta,.tech,article .cl{font-size:14px;color:var(--soft)}.txt .meta,.txt .tech,.txt .cl{color:var(--soft)}
+.t{font-size:clamp(17px,1.4vw,19px);font-weight:750;line-height:1.3;letter-spacing:-.02em;margin:6px 0 8px}.txt .t{font-size:clamp(17px,1.5vw,21px)}.txt .tech{margin-top:auto;padding-top:16px}.pic .tech{margin-top:10px}
+.sk{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 32px;margin-top:40px}.sk h3{margin:0;padding:15px 0;font-size:15px;border-top:1px solid var(--line)}.sk p{margin:0;padding:12px 0 6px;font-size:clamp(15px,1.3vw,17px);font-weight:600;letter-spacing:-.01em;line-height:1.5;border-top:1px solid var(--line)}
+code{display:inline-block;font:500 13px/1.5 "JetBrains Mono",Consolas,"Malgun Gothic",monospace;background:#edf2fb;color:#33466f;border-radius:4px;padding:3px 8px;margin:0 6px 6px 0;white-space:nowrap}.pale{background:var(--pale)}.sol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}.sol button{background:none;border:0;border-top:2px solid var(--point);padding:18px 0 0;text-align:left;align-self:start}.sol b{display:block;font-size:17px;line-height:1.4}.sol span{display:block;margin:8px 0 14px;color:var(--soft)}.sol button:hover b{text-decoration:underline;text-underline-offset:4px}.mig{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:20px}.mig small{display:block;font-size:13px;color:#4b5872;margin-bottom:4px}.mig code{background:#fff;margin:0}.txt:first-child .tech code{background:#fff}.todo{display:grid;gap:6px;margin-top:12px;font-size:14px}.todo span{padding-left:14px;position:relative}.todo span::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:1px;background:var(--point)}
+.two{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:48px}.two small{display:block;font-size:13px;color:var(--soft)}.two h2{font-size:clamp(20px,1.8vw,24px)}.two ul{list-style:none;padding:0;margin:24px 0 0}.two li{padding:14px 0;border-top:1px solid #24304a2e}
+footer{background:var(--point);color:#fff;padding:40px max(5vw,16px,calc(50vw - 620px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+dialog{width:min(860px,100%);max-width:100%;height:100dvh;max-height:none;margin:0 0 0 auto;border:0;padding:0;color:var(--ink);background:#fff;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#24304a80}
+.dh{position:sticky;top:0;z-index:1;background:var(--tint);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px clamp(16px,4vw,48px)}.dh p{margin:0;font-weight:600}.x{background:var(--point);color:#fff;border:0;border-radius:99px;min-height:44px;padding:0 20px;flex:none}
+.db{padding:clamp(28px,4vw,48px) clamp(16px,4vw,48px) 64px}.db h2{font-size:clamp(21px,2.2vw,28px);line-height:1.3}.db .cl{color:var(--soft)}
+.db h3{font-size:17px;margin:36px 0 8px}.db ul{margin:0;padding-left:20px}.db li{margin:6px 0}.db li::marker{color:var(--point)}
+.flow{font-size:16px;font-weight:500;margin:28px 0 0}
+.note{background:var(--tint);border-radius:6px;padding:24px;margin-top:40px}.note p{margin:0}.note p+p{margin-top:12px}
+@media(max-width:820px){.sol{grid-template-columns:1fr}.hero .in{grid-template-columns:1fr}.hero img{width:min(58vw,260px);grid-row:1}
+article{grid-column:1/-1}.txt button{min-height:0}.two{grid-template-columns:1fr}.sk{grid-template-columns:1fr;gap:0}.sk h3{padding-bottom:0}.sk p{border:0;padding-top:4px}
+.gantt button{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.gt{grid-column:1/-1;grid-row:2;height:14px}.axis{display:block}}
+@media(max-width:480px){nav b{display:none}nav{justify-content:space-between}.gp{font-size:14px}.gantt button{grid-template-columns:1fr}.gt{grid-row:auto}}
+.wait{opacity:0;transform:translateY(20px)}.in-view{transition:opacity .6s ease-out,transform .6s ease-out}.gt i{transition:transform .7s ease-out}.wait .gt i{transform:scaleX(0);transform-origin:left}.gt i{transform-origin:left}@media print{.wait{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style></head><body>
+<nav aria-label="주 메뉴"><b>김지윤</b><a href="#about">이력</a><a href="#skills">기술</a><a href="#career">타임라인</a><a href="#work">프로젝트</a></nav>
+<main>
+<header class="hero"><div class="in"><div class="say"><div><h1>BE HAPPY</h1><p class="lead">안녕하세요, 웹 개발자 김지윤입니다.</p><p class="lead">협력적인 성격을 바탕으로 팀과의 원활한 소통을 중요시하며, 문제 해결을 위해 창의적인 접근을 추구합니다. 긍정적인 마인드를 갖추고 있어 어려운 상황에서도 유연하게 대처할 수 있습니다.</p></div>
+<dl><div><dt>총 경력</dt><dd id="total">6년 6개월</dd></div><div><dt>이메일</dt><dd style="font-size:16px;line-height:1.65"><a href="mailto:kimwldbs1998@naver.com">kimwldbs1998@naver.com</a></dd></div><div><dt>블로그</dt><dd style="font-size:16px;line-height:1.65"><a href="https://kimwldbs1998.tistory.com/" target="_blank" rel="noopener">kimwldbs1998.tistory.com</a></dd></div></dl></div>
+<img src="assets/img/yun-small.jpg" alt="김지윤"></div></header>
+<section class="band" id="about"><div class="in two"><div><h2>경력</h2><ul id="jobs"><li data-start="2025-06">2025.06 ~ 재직 중 아이티센엔텍</li><li data-start="2022-12" data-end="2024-11">2022.12 ~ 2024.11 이즈파크</li><li data-start="2020-01" data-end="2022-11">2020.01 ~ 2022.11 무한정보기술</li></ul></div><div><h2>학력</h2><ul><li>2016.03 ~ 2020.02 한양여자대학교 정보경영과 졸업</li><li>2020.02 ~ 2020.08 학점은행제 컴퓨터공학 학사</li><li>2021.03 ~ 2023.02 인천대학교 정보기술대학원 컴퓨터학과 졸업</li></ul></div><div><h2>자격증</h2><ul><li>2026.12 SQL 개발자(SQLD)<small>한국데이터산업진흥원</small></li><li>2020.09 지도제작기능사<small>한국산업인력공단</small></li><li>2016.12 전산회계 2급<small>한국세무사회</small></li></ul></div></div></section>
+<section class="band pale" id="skills"><div class="in"><h2>기술</h2><div class="sk"><h3>Frontend</h3><p><code>React</code><code>JavaScript</code><code>Vite</code><code>MUI</code><code>TanStack Query</code><code>jQuery</code><code>JSP</code><code>HTML</code><code>CSS</code></p><h3>Backend</h3><p><code>Java</code><code>Spring Boot</code><code>Spring Security</code><code>JWT</code><code>eGovFrame</code><code>MyBatis</code></p><h3>Database / Cache</h3><p><code>PostgreSQL</code><code>Oracle</code><code>CUBRID</code><code>MS SQL Server</code><code>Redis</code></p><h3>Infra / 협업</h3><p><code>Docker</code><code>AWS EKS</code><code>Jenkins</code><code>GitLab</code><code>Git</code><code>SVN</code></p><h3>개발 도구</h3><p><code>IntelliJ IDEA</code><code>WebStorm</code><code>Eclipse</code><code>STS</code></p></div></div></section>
+<section class="band" id="career"><div class="in"><h2>2020년부터 이어 온 프로젝트</h2>
+<div class="axis" aria-hidden="true"><span></span><div><span>20년</span><span>21년</span><span>22년</span><span>23년</span><span>24년</span><span>25년</span><span>26년</span><span>27년</span></div><span></span></div>
+<ul class="gantt"><li><button type="button" data-open="p11"><span class="gn">AIA생명 I&amp;W Modernization 프로젝트</span><span class="gt"><i class="plan" style="left:86.46%;width:12.50%"></i></span><span class="gp">2026.12 ~ 진행 중</span></button></li>
+<li><button type="button" data-open="p10"><span class="gn">CenLottery 솔루션 개발 및 스리랑카 사업 적용</span><span class="gt"><i class="" style="left:67.71%;width:19.79%"></i></span><span class="gp">2025.06 ~ 2026.12</span></button></li>
+<li><button type="button" data-open="p9"><span class="gn">전자여행허가(ETA)시스템 고도화 구축 사업</span><span class="gt"><i class="" style="left:58.33%;width:3.13%"></i></span><span class="gp">2024.09 ~ 2024.11</span></button></li>
+<li><button type="button" data-open="p8"><span class="gn">AI기술활용 회원서비스 고도화사업</span><span class="gt"><i class="" style="left:54.17%;width:5.21%"></i></span><span class="gp">2024.05 ~ 2024.09</span></button></li>
+<li><button type="button" data-open="p7"><span class="gn">한국은행 직원평가 시스템 재구축 개발 용역</span><span class="gt"><i class="" style="left:44.79%;width:9.38%"></i></span><span class="gp">2023.08 ~ 2024.04</span></button></li>
+<li><button type="button" data-open="p6"><span class="gn">평생학습센터 홈페이지 고도화를 통한 인천중구 교육포털 구축용역</span><span class="gt"><i class="" style="left:36.46%;width:8.33%"></i></span><span class="gp">2022.12 ~ 2023.07</span></button></li>
+<li><button type="button" data-open="p5"><span class="gn">지하정보 통합분석시스템 구축</span><span class="gt"><i class="" style="left:21.88%;width:14.58%"></i></span><span class="gp">2021.10 ~ 2022.11</span></button></li>
+<li><button type="button" data-open="p4"><span class="gn">토공작업 자동화를 위한 양방향 실시간 3D 측량정보를 제공하는 스마트 건설기계 연동형 드론측량 시스템</span><span class="gt"><i class="" style="left:20.83%;width:2.08%"></i></span><span class="gp">2021.09 ~ 2021.10</span></button></li>
+<li><button type="button" data-open="p3"><span class="gn">ICT기술기반 도로관리 Total 플랫폼</span><span class="gt"><i class="" style="left:3.13%;width:18.75%"></i></span><span class="gp">2020.04 ~ 2021.09</span></button></li>
+<li><button type="button" data-open="p2"><span class="gn">GS건설 영농형 태양광발전 영업지원 시스템 구축을 위한 GIS엔진 도입</span><span class="gt"><i class="" style="left:2.08%;width:2.08%"></i></span><span class="gp">2020.03 ~ 2020.04</span></button></li>
+<li><button type="button" data-open="p1"><span class="gn">도로관리 빅데이터시스템 구축</span><span class="gt"><i class="" style="left:0.00%;width:5.21%"></i></span><span class="gp">2020.01 ~ 2020.05</span></button></li></ul></div></section>
+<section class="band pale" id="solved"><div class="in"><h2>직접 해결한 문제</h2><div class="sol">
+<button type="button" data-open="p10"><b>동시에 몰리는 토큰 갱신 요청</b><span>Access Token이 만료되면 자동으로 갱신하고, 동시에 들어온 요청의 갱신은 직렬화해 처리했습니다.</span><code>JWT</code><code>Redis</code><code>Spring Security</code></button>
+<button type="button" data-open="p8"><b>1차 오픈 후 발생한 OCR 연계 장애</b><span>실시간 로그를 모니터링하다가 네이버 클라우드 OCR 연계 장애를 찾아 원인을 분석하고 조치했습니다.</span><code>Java</code><code>OCR API</code></button>
+<button type="button" data-open="p7"><b>평가 시스템의 쿼리 성능</b><span>Query Plan으로 쿼리 성능을 분석하고 최적화했습니다.</span><code>Oracle</code><code>MyBatis</code></button>
+</div></div></section>
+<section class="band work" id="work"><div class="in"><div class="top"><h2>프로젝트</h2><div class="f" role="group" aria-label="회사별 보기"><button type="button" data-f="" aria-pressed="true">전체</button><button type="button" data-f="아이티센엔텍" aria-pressed="false">아이티센엔텍</button><button type="button" data-f="이즈파크" aria-pressed="false">이즈파크</button><button type="button" data-f="무한정보기술" aria-pressed="false">무한정보기술</button></div></div>
+<div class="grid"><article class="txt" data-co="아이티센엔텍">
+<button type="button" data-open="p11">
 
-    <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-            <div class="container">
-                <a class="navbar-brand" href="#page-top">JIYUN</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    Menu
-                    <i class="fas fa-bars ms-1"></i>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarResponsive">
-                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="#aboutMe">ABOUT ME</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#skills">SKILLS</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#project">PROJECT</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-        <!-- Masthead-->
-        <header class="masthead">
-            <div class="container">
-                <div class="masthead-subheading">WEB DEVELOPER</div>
-                <div class="masthead-heading text-uppercase">YUN'S PORTFOLIO</div>
-                <a class="btn btn-primary btn-xl text-uppercase" href="#aboutMe">more</a>
-            </div>
-        </header>
+<span class="meta">2026.12 ~ 진행 중 · 아이티센엔텍</span><span class="t" role="heading" aria-level="3">AIA생명 I&amp;W Modernization 프로젝트</span><span class="cl">고객사 : AIA생명</span><span class="mig"><span><small>프레임워크</small><code>ProWorks</code> → <code>Spring Boot</code></span><span><small>데이터베이스</small><code>Oracle</code> → <code>PostgreSQL</code></span><span><small>담당</small>POS(보험계약 관리) 백엔드</span></span><span class="tech"></span></button></article>
+<article class="txt" data-co="아이티센엔텍">
+<button type="button" data-open="p10">
 
-        <!-- About me-->
-        <section class="page-section" id="aboutMe">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">About me</h2>
-                </div>
-                <div class="row gx-4 gx-lg-5 align-items-center" style="margin-top: 5rem;">
-                    <div class="col-md-6">
-                        <img class="card-img-top mb-5 mb-md-0" src="assets/img/yun.jpg" alt="나" style="border-radius: 1%;">
-                    </div>
-                    <div class="col-md-6">
-                        <h1 class="display-5 fw-bolder">BE HAPPY</h1>
-                        <div class="fs-6 mb-5">
-                            <span>kimwldbs1998@naver.com</span>
-                        </div>
-                        <p class="lead">
-                            안녕하세요, 웹 개발자 김지윤입니다.
-                            <br>
-                            협력적인 성격을 바탕으로 팀과의 원활한 소통을 중요시하며, 문제 해결을 위해 창의적인 접근을 추구합니다. 긍정적인 마인드를 갖추고 있어 어려운 상황에서도 유연하게 대처할 수 있습니다.
-                        </p>
-                        <div class="aboutBlock">
-                            <h3 class="fw-bolder">PROFILE</h3>
-                            <ul class="aboutList">
-                                <li>🎂&nbsp;1998년 2월 3일 출생</li>
-                                <li>🏫&nbsp;2016.03 ~ 2020.02 한양여자대학교 정보경영과 졸업</li>
-                                <li>🎓&nbsp;2021.03 ~ 2023.02 인천대학교 정보기술대학원 컴퓨터학과 졸업</li>
-                            </ul>
-                        </div>
-                        <div class="aboutBlock">
-                            <h3 class="fw-bolder">CAREER <span class="careerTotal" id="careerTotal"></span></h3>
-                            <!-- data-start / data-end 로 총 경력이 자동 계산됩니다 (data-end 없으면 재직 중) -->
-                            <ul class="aboutList" id="careerList">
-                                <li data-start="2025-06">💼&nbsp;2025.06 ~ 재직 중 아이티센엔텍</li>
-                                <li data-start="2022-12" data-end="2024-11">💼&nbsp;2022.12 ~ 2024.11 이즈파크</li>
-                                <li data-start="2020-01" data-end="2022-11">💼&nbsp;2020.01 ~ 2022.11 무한정보기술</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- !About me-->
+<span class="meta">2025.06 ~ 2026.12 · 아이티센엔텍</span><span class="t" role="heading" aria-level="3">CenLottery 솔루션 개발 및 스리랑카 사업 적용</span><span class="cl">자사 솔루션 개발 → 스리랑카 SLGI 사업 수주</span><span class="todo"><span>React와 Spring Boot 기반 사용자 포탈 및 관리자 화면·API 개발</span><span>회원 정보 관리, 구매·당첨 이력 조회 및 이메일 인증 기능 개발</span><span>게임·회차 관리, 당첨금 지급 상태 및 지급기한 만료 처리 기능 개발</span><span>i18next 기반 다국어 적용 및 공통 컴포넌트를 활용한 화면 구성</span><span>JWT와 Redis 기반 인증·세션 관리 및 미사용 시간에 따른 세션 만료 처리</span></span><span class="tech"><code>React</code><code>Java</code><code>Spring Boot</code><code>Spring Security</code><code>PostgreSQL</code><code>Redis</code></span></button></article>
+<article class="txt" data-co="이즈파크">
+<button type="button" data-open="p9">
 
-        <!-- SKILLS Grid-->
-        <section class="page-section bg-light skillSection" id="skills">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">SKILLS</h2>
-                </div>
-                <div class="row text-center mt-xxl-5">
-                    <div>
-                        <h3 class="fw-bolder">Frontend</h3>
-                        <div class="mt-xxl-4 divImg">
-							<!-- React -->
-                            <img src="data:image/png;base64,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"/>
-                            <!-- 자바스크립트 -->
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwr7hezbSLIzt0x_LcGYkOF0z4UKsj6QTEZA&s"/>
-                            <!-- jquery -->
-                            <img src="https://jquery.com/wp-content/themes/jquery/images/logo-jquery.png" style="background: #0769ad;"/>
-                            <!-- jsp -->
-                            <img src="https://t1.daumcdn.net/cfile/tistory/99716D335A01A6381D"/>
-                            <!-- HTML -->
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEc9A_S6BPxCDRp5WjMFEfXrpCu1ya2OO-Lw&s"/>
-                            <!-- CSS -->
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" style="padding-right:0;"/>
-                        </div>
-                    </div>
+<span class="meta">2024.09 ~ 2024.11 · 이즈파크</span><span class="t" role="heading" aria-level="3">전자여행허가(ETA)시스템 고도화 구축 사업</span><span class="cl">발주사 : 법무부</span><span class="todo"><span>회원가입, 회원 정보 관리, 마이페이지, ETA 개별 신청 화면 등 다양한 화면 개발</span><span>프로시저 활용을 통한 성능 개선 및 로직 단순화</span><span>이미지프레소, OCR 서비스 등 외부 업체와 협업하여 이미지 처리 및 텍스트 인식 기능 추가</span><span>반응형 웹 개발을 통해 다양한 디바이스에서 최적화된 화면 제공</span><span>고객과의 소통을 통해 사용자 맞춤형 기능 구현</span></span><span class="tech"><code>Java</code><code>Oracle</code><code>MyBatis</code><code>JSP</code><code>JavaScript</code><code>jQuery</code></span></button></article>
+<article class="txt" data-co="이즈파크">
+<button type="button" data-open="p8">
 
-                    <div>
-                        <h3 class="fw-bolder" style="margin-top:60px;">Backend / DB</h3>
-                        <div class="divImg">
-                            <!-- 자바 -->
-                            <img src="https://images.velog.io/images/codemcd/post/13ef824a-175d-41aa-a766-a649bd855a2e/Java_Logo.png" />
-                            <!-- 스프링 -->
-                            <img src="https://images.velog.io/images/jaeeunxo1/post/59552a12-b60b-4577-9d7e-90c602231049/spring-boot-logo.png" />
-                            <!-- cubrid -->
-                            <img src="https://3601979469-files.gitbook.io/~/files/v0/b/gitbook-legacy-files/o/assets%2F-MYrngGo9yvuG-4cJDYQ%2F-MYrvzc9Cgbq1aHHvMXY%2F-MYrwMX98QYRotppyeu_%2Fcubrid-logo-big-transparent.png?alt=media&token=60b956ed-9911-4497-9617-53d66e2b3b38" style="width: 170px;"/>
-                            <!-- oracle -->
-                            <img src="https://blog.kakaocdn.net/dn/cRJ8Tn/btq6A9EoWTW/bCpKyAWjpzooZBSoWLnSCk/img.png"/>
-                            <!-- postgresql -->
-                            <img src="https://4.bp.blogspot.com/-JD-JX90QOXQ/VeQvWk6UowI/AAAAAAAABfc/deSP-ZCMc6c/w0/postgresql-logo.png"/>
-                        </div>
-                    </div>
+<span class="meta">2024.05 ~ 2024.09 · 이즈파크</span><span class="t" role="heading" aria-level="3">AI기술활용 회원서비스 고도화사업</span><span class="cl">발주사 : 무역협회</span><span class="todo"><span>무역의 날 행사 포상 신청서에 필요한 AI 맞춤법 검사 및 AI 요약 화면 개발</span><span>네이버 클라우드 OCR API를 활용한 사업자등록증, 중소기업확인서, 중견기업확인서 검증 기능 개발</span><span>1:1 상담, 오픈 상담, AI 상담 등 상담 전 AI 기반 질의응답 화면 개발</span><span>무역의 날 기념식 포상 수상자 대상 QR 발송 기능 추가</span><span>반응형 웹 개발을 통해 다양한 디바이스에서 최적화된 화면 제공</span></span><span class="tech"><code>Java</code><code>Oracle</code><code>MyBatis</code><code>JSP</code><code>JavaScript</code><code>jQuery</code></span></button></article>
+<article class="txt" data-co="이즈파크">
+<button type="button" data-open="p7">
 
-                    <div>
-                        <h3 class="fw-bolder" style="margin-top:60px;">etc</h3>
-                        <div class="mt-xxl-4 divImg">
-                            <!-- svn -->
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/22/Apache_Subversion_logo.svg"/>
-                            <!-- git -->
-                            <img src="https://avatars.githubusercontent.com/u/18133?s=280&v=4"/>
-                            <!-- AWS -->
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2xQcwKitRgXfqdi34DYlocPSEXD2G2zZipg&s"/>
-                            <!-- 이클립스 -->
-                            <img src="https://blog.kakaocdn.net/dn/cC1vW6/btq5paDpjps/sKW9fW1dWRmVygQeLJU0Sk/img.png"/>
-                            <!-- intellij -->
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/intellij/intellij-original.svg" alt="IntelliJ IDEA"/>
-							<!-- webstorm -->
-                            <img src="data:image/jpeg;base64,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"/>
-                        </div>
-                    </div>
+<span class="meta">2023.08 ~ 2024.04 · 이즈파크</span><span class="t" role="heading" aria-level="3">한국은행 직원평가 시스템 재구축 개발 용역</span><span class="cl">발주사 : 한국은행</span><span class="todo"><span>단기간 내 여러 기능을 개발해야 했기에 일정 점검 후 팀원들의 역량을 분석하여 업무를 효율적으로 분배하고 협력하여 개발 진행</span><span>Query Plan을 활용해 쿼리 성능을 분석하고 최적화 진행</span><span>eGovFrame을 기반으로 프로젝트 초기 세팅</span><span>성과평가 대상자 선별, 평가자 및 평가대상자 매핑, 평가자 확인(라인 검증), 성과평가 진행 및 결과 조정 등의 프로세스 개발</span></span><span class="tech"><code>Java</code><code>Oracle</code><code>MyBatis</code><code>JSP</code><code>JavaScript</code><code>jQuery</code></span></button></article>
+<article class="txt" data-co="이즈파크">
+<button type="button" data-open="p6">
 
-                </div>
-            </div>
-        </section>
-        <!-- !SKILLS Grid-->
+<span class="meta">2022.12 ~ 2023.07 · 이즈파크</span><span class="t" role="heading" aria-level="3">평생학습센터 홈페이지 고도화를 통한 인천중구 교육포털 구축용역</span><span class="cl">발주사 : 인천광역시 중구</span><span class="todo"><span>관리자용 기관 관리, 강좌 관리부터 사용자 수강 신청 및 마이페이지까지 평생학습센터의 주요 기능 개발</span><span>결제 및 환불 프로세스를 토스 API와 연동하여 처리</span><span>강좌 결제 시 면제 대상자의 비대면 자격 인증 서비스 API 연동을 위해 고객과 협의하여 KEY 요청 및 전체 프로세스 진행</span></span><span class="tech"><code>Java</code><code>CUBRID</code><code>MyBatis</code><code>JSP</code><code>JavaScript</code><code>jQuery</code></span></button></article>
+<article class="txt" data-co="무한정보기술">
+<button type="button" data-open="p5">
+
+<span class="meta">2021.10 ~ 2022.11 · 무한정보기술</span><span class="t" role="heading" aria-level="3">지하정보 통합분석시스템 구축</span><span class="cl">발주사 : 서울시청</span><span class="todo"><span>공동 조사 분담금과 관련된 파트 작성</span><span>총예산을 기준으로 주관 부서, 연장, 도로, 가중치, 안전 점검 점유율 등을 비교하여 공동 조사 분담금 산출</span><span>지하시설물 중점관리대상 지정 및 정비계획 관련 개발</span><span>자치구 관리자가 사용하는 자치구별 연도별 안전점검, 중점관리대상, 지반침하위험도평가 통계, 협의기관이 사용하는 연도별 분담금 통계 기능 개발</span></span><span class="tech"><code>Java</code><code>PostgreSQL</code><code>iBATIS</code><code>JSP</code><code>JavaScript</code><code>jQuery</code></span></button></article>
+<article class="txt" data-co="무한정보기술">
+<button type="button" data-open="p4">
+
+<span class="meta">2021.09 ~ 2021.10 · 무한정보기술</span><span class="t" role="heading" aria-level="3">토공작업 자동화를 위한 양방향 실시간 3D 측량정보를 제공하는 스마트 건설기계 연동형 드론측량 시스템</span><span class="cl">발주사 : 산자부</span><span class="todo"><span>드론 센서로 측정한 데이터를 보여주는 화면 개발</span></span><span class="tech"><code>Java</code><code>PostgreSQL</code><code>MyBatis</code><code>JSP</code><code>JavaScript</code><code>jQuery</code></span></button></article>
+<article class="txt" data-co="무한정보기술">
+<button type="button" data-open="p3">
+
+<span class="meta">2020.04 ~ 2021.09 · 무한정보기술</span><span class="t" role="heading" aria-level="3">ICT기술기반 도로관리 Total 플랫폼</span><span class="cl">발주사 : 산자부</span><span class="todo"><span>시공 현장지원 시스템 화면 및 DB 설계</span><span>아스팔트 혼합물 품질 관리 시스템, 시공 품질 관리 시스템, 시공지침 서비스, 시공 품질 종합 통계 시스템 개발</span><span>Apache Cordova를 사용하여 Hybrid App 기반 시공 현장 시스템 개발</span><span>클립소프트 리포팅 툴을 활용한 공사별 보고서 기능 구현</span><span>블랙아이스 센서에서 수신한 코드값이 설정된 기준 이하로 떨어질 경우, 담당 공무원에게 즉시 알림톡이 전송되는 기능을 구현</span></span><span class="tech"><code>Java</code><code>PostgreSQL</code><code>MyBatis</code><code>JSP</code><code>JavaScript</code><code>jQuery</code></span></button></article>
+<article class="txt" data-co="무한정보기술">
+<button type="button" data-open="p2">
+
+<span class="meta">2020.03 ~ 2020.04 · 무한정보기술</span><span class="t" role="heading" aria-level="3">GS건설 영농형 태양광발전 영업지원 시스템 구축을 위한 GIS엔진 도입</span><span class="cl">발주사 : GS건설</span><span class="todo"><span>화면 유지보수 진행</span></span><span class="tech"><code>Java</code><code>Microsoft SQL Server</code><code>MyBatis</code><code>JSP</code><code>JavaScript</code><code>jQuery</code></span></button></article>
+<article class="txt" data-co="무한정보기술">
+<button type="button" data-open="p1">
+
+<span class="meta">2020.01 ~ 2020.05 · 무한정보기술</span><span class="t" role="heading" aria-level="3">도로관리 빅데이터시스템 구축</span><span class="cl">발주사 : 서울시청</span><span class="todo"><span>화면 유지보수 진행</span><span>도로의 아스팔트 균열을 예측해 몇 년 후에 도로 공사를 해야 하는지에 대한 프로시저 분석</span></span><span class="tech"><code>Java</code><code>Oracle</code><code>iBATIS</code><code>JSP</code><code>JavaScript</code><code>jQuery</code></span></button></article></div></div></section>
 
 
-        <!-- PROJECT-->
-        <section class="page-section" id="project">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">PROJECT</h2>
-                </div>
-                <div class="row">
-
-                    <!-- AIA생명 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal11">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><span class="thumbText">AIA생명<small>I&amp;W Modernization</small></span></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2026.12 ~ 진행 중</div>
-                                    <div class="portfolio-caption-subheading text-muted">AIA생명 I&amp;W Modernization 프로젝트</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- AIA생명 끝 -->
-
-                    <!-- CenLottery 솔루션 / 스리랑카 사업 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal10">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <!-- 로고: assets/img/portfolio/10/logo.svg (파일이 없으면 글자로 대신 표시) -->
-                                <div class="projectThumb"><img src="assets/img/portfolio/10/logo.svg" alt="스리랑카 프로젝트" onerror="this.outerHTML='&lt;span class=&quot;thumbText&quot;&gt;스리랑카&lt;small&gt;Sri Lanka&lt;/small&gt;&lt;/span&gt;'"/></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2025.06 ~ 2026.12</div>
-                                    <div class="portfolio-caption-subheading text-muted">CenLottery 솔루션 개발 및 스리랑카 사업 적용</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- 스리랑카 끝 -->
-
-                    <!-- 법무부 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal9">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><img src="https://www.k-eta.go.kr/resources/img/imgLogoHeader.png" alt="K-ETA"/></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2024.09 ~ 2024.11</div>
-                                    <div class="portfolio-caption-subheading text-muted">전자여행허가(ETA)시스템 고도화 구축 사업</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- 법무부 끝 -->
+</main><footer><span>Copyright © YUN'S PORTFOLIO</span><a href="mailto:kimwldbs1998@naver.com">kimwldbs1998@naver.com</a></footer>
+<dialog id="p11" aria-labelledby="t11"><div class="dh"><p>아이티센엔텍, 2026.12 ~ 2027.11 (예정)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t11">I&amp;W Modernization 프로젝트</h2><p class="cl">고객사 : AIA생명</p>
 
 
-                    <!-- 무역협회 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal8">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><img src="https://www.kita.net/imgs/logo.svg" alt="KITA한국무역협회"/></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2024.05 ~ 2024.09</div>
-                                    <div class="portfolio-caption-subheading text-muted">AI기술활용 회원서비스 고도화사업</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- 무역협회 끝 -->
 
-                    <!-- 한국은행 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal7">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><img src="https://static-cdn.bok.or.kr/static/portal/img/main/logo.png" alt="한국은행"/></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2023.08 ~ 2024.04</div>
-                                    <div class="portfolio-caption-subheading text-muted">한국은행 직원평가 시스템 재구축 개발 용역</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- 한국은행 끝 -->
-
-                    <!-- 인천중구 교육포털 구축 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal6">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><span class="thumbText">인천 중구<br><small>교육포털 배우는바다</small></span></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2022.12 ~ 2023.07</div>
-                                    <div class="portfolio-caption-subheading text-muted">평생학습센터 홈페이지 고도화를 통한 인천중구 교육포털 구축용역</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- 인천중구 교육포털 구축 끝 -->
-
-                    <!-- 지하정보 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal5">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><img class="thumbSm" src="css/seoul.png" alt="서울특별시"/></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2021.10 ~ 2022.11</div>
-                                    <div class="portfolio-caption-subheading text-muted">지하정보 통합분석시스템 구축</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- 지하정보 끝 -->
-
-                    <!-- 토공작업 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal4">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><span class="thumbText">연구과제</span></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2021.09 ~ 2021.10</div>
-                                    <div class="portfolio-caption-subheading text-muted">토공작업 자동화를 위한 양방향 실시간 3D 측량정보를 제공하는 스마트 건설기계 연동형 드론측량 시스템</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- 토공작업 끝 -->
-
-                    <!-- 연구과제 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal3">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><span class="thumbText">연구과제</span></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2020.04 ~ 2021.09</div>
-                                    <div class="portfolio-caption-subheading text-muted"> ICT기술기반 도로관리 Total 플랫폼</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- 연구과제 끝 -->
-
-                    <!-- GS건설 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal2">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><img class="thumbLg" src="data:image/png;base64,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" alt="GS건설"/></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2020.03 ~ 2020.04</div>
-                                    <div class="portfolio-caption-subheading text-muted">GS건설 영농형 태양광발전 영업지원 시스템 구축을 위한 GIS엔진 도입</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- GS건설 끝 -->
-
-                    <!-- 빅데이터시스템 시작 -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal1">
-                                <div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <div class="projectThumb"><img class="thumbSm" src="css/seoul.png" alt="서울특별시"/></div>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">2020.01 ~ 2020.05</div>
-                                    <div class="portfolio-caption-subheading text-muted">도로관리 빅데이터시스템 구축 </div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- 빅데이터시스템 끝 -->
-
-                </div>
-            </div>
-        </section>
-        <!-- !PROJECT-->
-
-        <!-- Footer-->
-        <footer class="footer py-4">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-4 text-lg-start">Copyright &copy; YUN'S PORTFOLIO</div>
-                </div>
-            </div>
-        </footer>
+<h3>시스템 전환</h3><ul><li>프레임워크 전환 : ProWorks → Spring Boot</li><li>DB 전환 : Oracle → PostgreSQL</li></ul>
+<h3>담당 업무</h3><ul><li>POS(보험계약 관리) 업무 백엔드 개발</li></ul>
+<h3>사용 기술</h3><ul><li>Java, Spring Boot, PostgreSQL</li></ul>
+</div></dialog>
+<dialog id="p10" aria-labelledby="t10"><div class="dh"><p>아이티센엔텍, 2025.06 ~ 2026.12</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t10">CenLottery 솔루션 개발 및 스리랑카 사업 적용</h2><p class="cl">자사 솔루션 개발 → 스리랑카 SLGI 사업 수주</p>
 
 
-<!-- 모달 시작 -->
+<p class="flow">자사 복권 솔루션 <strong>CenLottery</strong> 개발에 참여했고,<br>이 솔루션으로 <strong>스리랑카 SLGI 사업</strong>을 수주해 현지 서비스 구축까지 이어서 진행했습니다.</p>
+<h3>사용자 포탈 및 관리자 기능 개발</h3><ul><li>React와 Spring Boot 기반 사용자 포탈 및 관리자 화면·API 개발</li><li>회원 정보 관리, 구매·당첨 이력 조회 및 이메일 인증 기능 개발</li><li>게임·회차 관리, 당첨금 지급 상태 및 지급기한 만료 처리 기능 개발</li><li>i18next 기반 다국어 적용 및 공통 컴포넌트를 활용한 화면 구성</li></ul>
+<h3>인증 및 세션 관리</h3><ul><li>JWT와 Redis 기반 인증·세션 관리 및 미사용 시간에 따른 세션 만료 처리</li><li>Access Token 만료 시 자동 갱신 및 동시 요청에 대한 갱신 요청 직렬화 처리</li><li>중복 로그인, 세션 만료 등 인증 오류 유형별 공통 처리 구현</li><li>부모창과 게임 팝업 간 postMessage를 활용한 인증 토큰 전달 및 갱신 처리</li></ul>
+<h3>예치금 및 외부 결제 연동</h3><ul><li>예치금 충전·출금 관련 화면 및 API 개발</li><li>사용 가능 금액, 출금 가능 금액 및 미가용 금액 조회와 거래 이력 관리</li><li>WEBXPAY 결제 연동 및 Redis를 활용한 결제 요청 정보 관리</li></ul>
+<h3>게임 통계 및 운영 지원 기능 개발</h3><ul><li>게임 진행 상태에 따른 조회 주기 조정 및 회차별 추첨 결과 조회 기능 개발</li><li>추첨번호 출현 빈도 차트와 숫자선택·숫자합 유형별 통계 화면 개발</li><li>배치 스케줄과 실행 이력을 조회하여 예정·완료·실패·미실행 상태를 확인하는 관리자 화면 및 조회 API 개발</li><li>Apache POI를 활용한 회차별 판매·당첨·정산 검증용 Excel 다운로드 기능 개발</li></ul>
+<h3>사용 기술 / 소스 관리 / 배포 환경</h3><ul><li>Frontend : React, JavaScript, Vite, MUI, TanStack Query, react-hook-form, i18next</li><li>Backend / DB : Java, Spring Boot, Spring Security, MyBatis, PostgreSQL, Redis</li><li>Excel 생성 : Apache POI</li><li>소스 관리 / 배포 환경 : GitLab, Jenkins, Docker, AWS EKS</li></ul>
+<div class="note"><p>MSA 기반 복권 솔루션에서 <strong>사용자 포탈과 관리자 화면부터 인증·세션, 예치금, 게임 운영 기능까지 프론트엔드와 백엔드를 함께 개발</strong>했습니다.</p><p>토큰 갱신 시 발생하는 동시 요청과 게임 팝업의 인증 연동을 다루며, 개별 화면뿐 아니라 여러 서비스와 화면이 연결되는 전체 흐름을 고려하는 경험을 쌓았습니다. 또한 예치금 거래 이력, 배치 미실행 모니터링, 정산 검증 기능을 개발하며 <strong>데이터의 정확성과 운영 과정에서의 추적 가능성</strong>을 고려하는 역량을 키웠습니다.</p></div></div></dialog>
+<dialog id="p9" aria-labelledby="t9"><div class="dh"><p>이즈파크, 2024.09 ~ 2024.11(약 3개월)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t9">전자여행허가(ETA)시스템 고도화 구축 사업</h2><p class="cl">발주사 : 법무부</p>
+<p><a href="https://www.k-eta.go.kr/portal/apply/index.do" target="_blank" rel="noopener">K-ETA 사이트 바로가기</a></p>
 
 
-        <!-- 빅데이터시스템 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal">
-                        <img src="assets/img/close-icon.svg" alt="Close modal" />
-                    </div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">도로관리 빅데이터시스템 구축 용역</h3>
-                                    <p class="item-intro text-muted">발주사 : 서울시청</p>
-                                    <div class="modalLogo">
-                                        <img src="css/seoul.png" alt="서울특별시"/>
-                                    </div>
-                                    <p>무한정보기술, 2020.01 ~ 2020.05 (약 5개월)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. 유지보수</strong>
-                                            <p class="ms-1">- 화면 유지보수 진행</p>
-                                            <p class="ms-1">- 도로의 아스팔트 균열을 예측해 몇 년 후에 도로 공사를 해야하는 지에 대한 프로시저 분석</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 사용 기술</strong>
-                                            <p class="ms-1">- Java, ORACLE, iBATIS, JSP, JavaScript, jQuery</p>
-                                        </li>
-                                        <hr>
-                                        <li>
-                                            🍀 학교 졸업 후 사회에서의 첫 프로젝트로 간단한 버튼 옮기기부터 기능추가까지 진행했습니다.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 빅데이터시스템 끝 -->
+<h3>ETA 포탈 화면 기능 개발</h3><ul><li>회원가입, 회원 정보 관리, 마이페이지, ETA 개별 신청 화면 등 다양한 화면 개발</li><li>프로시저 활용을 통한 성능 개선 및 로직 단순화</li><li>이미지프레소, OCR 서비스 등 외부 업체와 협업하여 이미지 처리 및 텍스트 인식 기능 추가</li><li>반응형 웹 개발을 통해 다양한 디바이스에서 최적화된 화면 제공</li><li>고객과의 소통을 통해 사용자 맞춤형 기능 구현</li></ul>
+<h3>사용 기술 / 소스 관리 / 배포</h3><ul><li>Java, Oracle, MyBatis, JSP, JavaScript, jQuery</li><li>Git / SVN 을 이용해 소스 관리</li></ul>
+<div class="note"><p>외국인들이 입국 시 신청해야 하는 ETA 개별 신청기능을 만들었습니다. 기존 시스템에서 사용하던 로직 중 어렵고 불편한 내용이 있기에 <strong>프로시저를 활용하여 성능을 개선</strong>했습니다. 또한 OCR 판독, 이미지프레소 등을 사용하며 다양한 툴에 대한 지식을 습득하는 계기가 되었습니다. ETA 신청 시 복잡하고 다양한 조건들이 많았으나, 고객과의 의사소통을 원활하게 해 쉽게 정리할 수 있었습니다.</p></div></div></dialog>
+<dialog id="p8" aria-labelledby="t8"><div class="dh"><p>이즈파크, 2024.05 ~ 2024.09(약 5개월)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t8">AI기술활용 회원서비스 고도화사업</h2><p class="cl">발주사 : 무역협회</p>
+<p><a href="https://www.kita.net/" target="_blank" rel="noopener">한국무역협회 사이트 바로가기</a></p>
 
-        <!-- GS건설 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">GS건설 영농형 태양광발전 영업지원 시스템 구축을 위한 GIS엔진 도입</h3>
-                                    <p class="item-intro text-muted">발주사 : GS건설</p>
-                                    <p>무한정보기술, 2020.03 ~ 2020.04(약 2개월)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. 유지보수</strong>
-                                            <p class="ms-1">- 화면 유지보수 진행</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 사용 기술</strong>
-                                            <p class="ms-1">- Java, Microsoft SQL Server, myBatis, JSP, JavaScript, jQuery</p>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- GS건설 끝 -->
 
-        <!-- 연구과제 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">ICT기술기반 도로관리 Total 플랫폼</h3>
-                                    <p class="item-intro text-muted">발주사 : 산자부</p>
-                                    <div class="slider" aria-label="프로젝트 화면">
-                                        <img src="assets/img/portfolio/3/3-1.png" alt="프로젝트 화면 3-1" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-2.png" alt="프로젝트 화면 3-2" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-3.png" alt="프로젝트 화면 3-3" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-4.png" alt="프로젝트 화면 3-4" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-5.png" alt="프로젝트 화면 3-5" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-6.png" alt="프로젝트 화면 3-6" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-7.png" alt="프로젝트 화면 3-7" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-8.png" alt="프로젝트 화면 3-8" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-9.png" alt="프로젝트 화면 3-9" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-10.png" alt="프로젝트 화면 3-10" loading="lazy"/>
-                                        <img src="assets/img/portfolio/3/3-11.png" alt="프로젝트 화면 3-11" loading="lazy"/>
-                                    </div>
-                                    <p>무한정보기술, 2020.04 ~ 2021.09(약 18개월)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. 화면 설계</strong>
-                                            <p class="ms-1">- 시공 현장지원 시스템 화면 및 DB 설계</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 화면 기능 개발</strong>
-                                            <p class="ms-1">- 아스팔트 혼합물 품질 관리 시스템, 시공 품질 관리 시스템, 시공지침 서비스, 시공 품질 종합 통계 시스템 개발</p>
-                                            <p class="ms-1">- Apache Cordova를 사용하여 Hybrid App 기반 시공 현장 시스템 개발</p>
-                                            <p class="ms-1">- 클립소프트 리포팅 툴을 활용한 공사별 보고서 기능 구현</p>
-                                            <p class="ms-1">- 블랙아이스 센서에서 수신한 코드값이 설정된 기준 이하로 떨어질 경우, 담당 공무원에게 즉시 알림톡이 전송되는 기능을 구현</p>
-                                            <div class="mb-2"></div>
-                                            <strong>3. 연구노트 작성</strong>
-                                            <p class="ms-1">- 시공지침 서비스 개발 과정 연구노트 작성</p>
-                                            <div class="mb-2"></div>
-                                            <strong>4. 사용 기술 / 소스 관리</strong>
-                                            <p class="ms-1">- Java, PostgreSQL, MyBatis, JSP, JavaScript, jQuery</p>
-                                            <p class="ms-1">- SVN을 이용해 소스 관리</p>
-                                        </li>
-                                        <hr>
-                                        <li>
-                                            🍀 도로관리 빅데이터 시스템을 기반으로 한 연구 과제에서 총 9개의 프로젝트 중 4개를 개발했습니다.
-                                            연구 노트를 작성하며 프로젝트를 체계적으로 정리하고 개발할 수 있었습니다. 특히 통계 서비스 개발 중 쿼리 작성의 중요성을 느끼며 <strong class="strongText">쿼리 정리 능력</strong>을 기를 수 있는 계기가 되었습니다.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 연구과제 끝 -->
+<h3>AI API 연계</h3><ul><li>무역의 날 행사 포상 신청서에 필요한 AI 맞춤법 검사 및 AI 요약 화면 개발</li><li>네이버 클라우드 OCR API를 활용한 사업자등록증, 중소기업확인서, 중견기업확인서 검증 기능 개발</li></ul>
+<h3>화면 기능 개발</h3><ul><li>1:1 상담, 오픈 상담, AI 상담 등 상담 전 AI 기반 질의응답 화면 개발</li><li>무역의 날 기념식 포상 수상자 대상 QR 발송 기능 추가</li><li>반응형 웹 개발을 통해 다양한 디바이스에서 최적화된 화면 제공</li></ul>
+<h3>실시간 대응</h3><ul><li>실시간 로그 모니터링을 통한 OCR 기능 장애 탐지 및 분석 후 적절한 조치 수행</li></ul>
+<h3>사용 기술 / 소스 관리 / 배포</h3><ul><li>Java, Oracle, MyBatis, JSP, JavaScript, jQuery</li><li>Git을 이용해 소스 관리</li><li>칵테일 클라우드로 운영 배포</li></ul>
+<div class="note"><p>무역의 날 행사를 위한 기능 고도화 프로젝트에서는 포상 신청서에 AI 맞춤법 검사와 AI 요약 기능을 추가하였으며, 네이버 클라우드와 연계하여 API를 호출하는 기능을 구현했습니다. 프로젝트 1차 오픈 후 로그를 확인하는 도중 OCR 기능이 네이버 클라우드와 연계하는 과정에서 <strong>장애가 일어난 것을 확인하였고, 바로 조치하며 장애 대응 경험을 쌓았습니다.</strong> 또한, 반응형 웹으로 개발하여 퍼블리싱 관련 지식을 한층 더 확장하는 계기가 되었습니다.</p></div></div></dialog>
+<dialog id="p7" aria-labelledby="t7"><div class="dh"><p>이즈파크, 2023.08 ~ 2024.04(약 9개월)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t7">한국은행 직원평가 시스템 재구축 개발 용역</h2><p class="cl">발주사 : 한국은행</p>
 
-        <!-- 토공작업 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h4 class="text-uppercase">토공작업 자동화를 위한 양방향 실시간 3D 측량정보를 제공하는 스마트 건설기계 연동형 드론측량 시스템</h4>
-                                    <p class="item-intro text-muted">발주사 : 산자부</p>
-                                    <p>무한정보기술, 2021.09 ~ 2021.10(약 2개월)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. 화면 기능 개발</strong>
-                                            <p class="ms-1">- 드론에게 센서를 날려 화면 개발</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 사용 기술 / 소스 관리</strong>
-                                            <p class="ms-1">- Java, PostgreSQL, MyBatis, JSP, JavaScript, jQuery</p>
-                                            <p class="ms-1">- SVN을 이용해 소스 관리</p>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 토공작업 끝 -->
 
-        <!-- 지하정보 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">지하정보 통합분석시스템 구축(1단계) 용역</h3>
-                                    <p class="item-intro text-muted">발주사 : 서울시청</p>
-                                    <div class="slider" aria-label="프로젝트 화면">
-                                        <img src="assets/img/portfolio/5/5-9.png" alt="프로젝트 화면 5-9" loading="lazy"/>
-                                        <img src="assets/img/portfolio/5/5-2.png" alt="프로젝트 화면 5-2" loading="lazy"/>
-                                        <img src="assets/img/portfolio/5/5-3.png" alt="프로젝트 화면 5-3" loading="lazy"/>
-                                        <img src="assets/img/portfolio/5/5-4.png" alt="프로젝트 화면 5-4" loading="lazy"/>
-                                        <img src="assets/img/portfolio/5/5-5.png" alt="프로젝트 화면 5-5" loading="lazy"/>
-                                        <img src="assets/img/portfolio/5/5-6.png" alt="프로젝트 화면 5-6" loading="lazy"/>
-                                        <img src="assets/img/portfolio/5/5-7.png" alt="프로젝트 화면 5-7" loading="lazy"/>
-                                        <img src="assets/img/portfolio/5/5-8.png" alt="프로젝트 화면 5-8" loading="lazy"/>
-                                        <img src="assets/img/portfolio/5/5-1.png" alt="프로젝트 화면 5-1" loading="lazy"/>
-                                    </div>
-                                    <p>무한정보기술, 2021.10 ~ 2022.11 (약 14개월)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. 제안서 작성</strong>
-                                            <p class="ms-1">- 공동 조사 분담금과 관련된 파트 작성</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 화면 기능 개발</strong>
-                                            <p class="ms-1">- 총예산을 기준으로 주관 부서, 연장, 도로, 가중치, 안전 점검 점유율 등을 비교하여 공동 조사 분담금 산출</p>
-                                            <p class="ms-1">- 지하시설물 중점관리대상 지정 및 정비계획 관련 개발</p>
-                                            <p class="ms-1">- 자치구 관리자가 사용하는 자치구별 연도별 안전점검, 중점관리대상, 지반침하위험도평가 통계, 협의기관이 사용하는 연도별 분담금 통계 기능 개발</p>
-                                            <div class="mb-2"></div>
-                                            <strong>3. 사용 기술 / 소스 관리</strong>
-                                            <p class="ms-1">- Java, PostgreSQL, iBatis, JSP, JavaScript, jQuery</p>
-                                            <p class="ms-1">- SVN을 이용해 소스 관리</p>
-                                        </li>
-                                        <hr>
-                                        <li>
-                                            🍀 서울시 도로관리과에서 주관하는 지하정보 통합 분석 프로젝트에 참여했습니다.
-                                            다른 회사와의 첫<strong class="strongText"> 협업 프로젝트</strong>로서 제안서 작성부터 프로젝트 완료 보고까지 전반적인 회의에 참여할 기회를 가졌습니다.
-                                            <br>🍀 이 경험을 통해 기능 개발 시 전체 프로세스를 이해하는 것이 중요하다는 것을 깨달았습니다.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 지하정보 끝 -->
 
-        <!-- 인천중구 교육포털 구축 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">평생학습센터 홈페이지 고도화를 통한<br>인천중구 교육포털 구축용역</h3>
-                                    <p class="item-intro text-muted">발주사 : 인천광역시 중구</p>
-                                    <div class="slider" aria-label="프로젝트 화면">
-                                        <img src="assets/img/portfolio/6/6-1.png" alt="프로젝트 화면 6-1" loading="lazy"/>
-                                        <img src="assets/img/portfolio/6/6-2.png" alt="프로젝트 화면 6-2" loading="lazy"/>
-                                        <img src="assets/img/portfolio/6/6-3.png" alt="프로젝트 화면 6-3" loading="lazy"/>
-                                        <img src="assets/img/portfolio/6/6-4.png" alt="프로젝트 화면 6-4" loading="lazy"/>
-                                    </div>
-                                    <p class="siteLink"><a href="https://edu.icjg.go.kr/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>인천 중구 교육포털 바로가기</a></p>
-                                    <p>이즈파크, 2022.12 ~ 2023.07(약 8개월)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. 화면 기능 개발</strong>
-                                            <p class="ms-1">- 관리자용 기관 관리, 강좌 관리부터 사용자 수강 신청 및 마이페이지까지 평생학습센터의 주요 기능 개발</p>
-                                            <p class="ms-1">- 결제 및 환불 프로세스를 토스 API와 연동하여 처리</p>
-                                            <p class="ms-1">- 강좌 결제 시 면제 대상자의 비대면 자격 인증 서비스 API 연동을 위해 고객과 협의하여 KEY 요청 및 전체 프로세스 진행</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 사용 기술 / 소스 관리 / 배포</strong>
-                                            <p class="ms-1">- Java, CUBRID, myBatis, JSP, JavaScript, jQuery</p>
-                                            <p class="ms-1">- SVN을 이용해 소스 관리</p>
-                                            <p class="ms-1">- MobaXterm으로 운영 접속 후 소스배포</p>
-                                        </li>
-                                        <hr>
-                                        <li>
-                                            🍀 인천중구청의 평생학습센터 수강신청 프로세스에서 <strong class="strongText">기관 관리, 강좌 관리, 수강 신청, 결제, 접수 취소 시 환불, 마이페이지 등 핵심 기능</strong>을 담당했습니다.
-                                            처음으로 주요 기능을 맡아 부담감이 있었지만, 오히려 중요한 핵심 기능을 맡아 꼼꼼하게 진행할 수 있었습니다.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 인천중구 교육포털 구축 끝 -->
+<h3>개발 PL</h3><ul><li>단기간 내 여러 기능을 개발해야 했기에 일정 점검 후 팀원들의 역량을 분석하여 업무를 효율적으로 분배하고 협력하여 개발 진행</li><li>Query Plan을 활용해 쿼리 성능을 분석하고 최적화 진행</li></ul>
+<h3>화면 기능 개발</h3><ul><li>eGovFrame을 기반으로 프로젝트 초기 세팅</li><li>성과평가 대상자 선별, 평가자 및 평가대상자 매핑, 평가자 확인(라인 검증), 성과평가 진행 및 결과 조정 등의 프로세스 개발</li></ul>
+<h3>사용 기술 / 소스 관리 / 배포</h3><ul><li>Java, Oracle, MyBatis, JSP, JavaScript, jQuery</li><li>SVN을 이용해 소스 관리</li><li>WebLogic으로 운영 배포</li></ul>
+<div class="note"><p>한국은행에서 사용하는 직원 평가 시스템을 구축하는 프로젝트에서<strong> 초기 설정부터 성과 평가 및 결과 조정까지의 핵심 기능</strong>을 담당했습니다. 개발 PL 역할을 맡아 인력 관리에 어려움이 있었지만, 프로젝트 팀원들과 협력하여 잘 마무리할 수 있었습니다.</p></div></div></dialog>
+<dialog id="p6" aria-labelledby="t6"><div class="dh"><p>이즈파크, 2022.12 ~ 2023.07(약 8개월)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t6">평생학습센터 홈페이지 고도화를 통한 인천중구 교육포털 구축용역</h2><p class="cl">발주사 : 인천광역시 중구</p>
+<p><a href="https://edu.icjg.go.kr/" target="_blank" rel="noopener">인천 중구 교육포털 바로가기</a></p>
 
-        <!-- 한국은행 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal7" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">한국은행 직원평가 시스템 재구축 개발 용역</h3>
-                                    <p class="item-intro text-muted">발주사 : 한국은행</p>
-                                    <div class="slider" aria-label="프로젝트 화면">
-                                        <img src="assets/img/portfolio/7/7-1.png" alt="프로젝트 화면 7-1" loading="lazy"/>
-                                        <img src="assets/img/portfolio/7/7-2.png" alt="프로젝트 화면 7-2" loading="lazy"/>
-                                        <img src="assets/img/portfolio/7/7-3.png" alt="프로젝트 화면 7-3" loading="lazy"/>
-                                    </div>
-                                    <p>이즈파크, 2023.08 ~ 2024.04(약 9개월)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. 개발 PL</strong>
-                                            <p class="ms-1">- 단기간 내 여러 기능을 개발해야 했기에 일정 점검 후 팀원들의 역량을 분석하여 업무를 효율적으로 분배하고 협력하여 개발 진행</p>
-                                            <p class="ms-1">- Query Plan을 활용해 쿼리 성능을 분석하고 최적화 진행</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 화면 기능 개발</strong>
-                                            <p class="ms-1">- eGovFrame을 기반으로 프로젝트 초기 세팅</p>
-                                            <p class="ms-1">- 성과평가 대상자 선별, 평가자 및 평가대상자 매핑, 평가자 확인(라인 검증), 성과평가 진행 및 결과 조정 등의 프로세스 개발</p>
-                                            <div class="mb-2"></div>
-                                            <strong>3. 사용 기술 / 소스 관리 / 배포</strong>
-                                            <p class="ms-1">- Java, ORACLE, myBatis, JSP, JavaScript, jQuery</p>
-                                            <p class="ms-1">- SVN을 이용해 소스 관리</p>
-                                            <p class="ms-1">- Weblogic으로 운영 배포</p>
-                                        </li>
-                                        <hr>
-                                        <li>
-                                            🍀 한국은행에서 사용하는 직원 평가 시스템을 구축하는 프로젝트에서<strong class="strongText"> 초기 설정부터 성과 평가 및 결과 조정까지의 핵심 기능</strong>을 담당했습니다.
-                                            개발 PL 예행 연습을 하면서 인력 관리에 어려움이 있었지만, 프로젝트 팀원들과 협력하여 잘 마무리할 수 있었습니다.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 한국은행 끝 -->
 
-        <!-- 무역협회 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal8" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal">
-                        <img src="assets/img/close-icon.svg" alt="Close modal" />
-                    </div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">AI기술활용 회원서비스 고도화사업</h3>
-                                    <p class="item-intro text-muted">발주사 : 무역협회</p>
-                                    <div class="slider" aria-label="프로젝트 화면">
-                                        <img src="assets/img/portfolio/8/8-1.png" alt="프로젝트 화면 8-1" loading="lazy"/>
-                                        <img src="assets/img/portfolio/8/8-2.png" alt="프로젝트 화면 8-2" loading="lazy"/>
-                                        <img src="assets/img/portfolio/8/8-3.png" alt="프로젝트 화면 8-3" loading="lazy"/>
-                                        <img src="assets/img/portfolio/8/8-4.png" alt="프로젝트 화면 8-4" loading="lazy"/>
-                                    </div>
-                                    <p class="siteLink"><a href="https://www.kita.net/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>한국무역협회 사이트 바로가기</a></p>
-                                    <p>이즈파크, 2024.05 ~ 2024.09(약 5개월)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. AI API 연계</strong>
-                                            <p class="ms-1">- 무역의 날 행사 포상 신청서에 필요한 AI 맞춤법 검사 및 AI 요약 화면 개발</p>
-                                            <p class="ms-1">- 네이버 클라우드 OCR API를 활용한 사업자등록증, 중소기업확인서, 중견기업확인서 검증 기능 개발</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 화면 기능 개발</strong>
-                                            <p class="ms-1">- 1:1 상담, 오픈 상담, AI 상담 등 상담 전 AI 기반 질의응답 화면 개발</p>
-                                            <p class="ms-1">- 무역의 날 기념식 포상 수상자 대상 QR 발송 기능 추가</p>
-                                            <p class="ms-1">- 반응형 웹 개발을 통해 다양한 디바이스에서 최적화된 화면 제공</p>
-                                            <div class="mb-2"></div>
-                                            <strong>3. 실시간 대응</strong>
-                                            <p class="ms-1">- 실시간 로그 모니터링을 통한 OCR 기능 장애 탐지 및 분석 후 적절한 조치 수행</p>
+<h3>화면 기능 개발</h3><ul><li>관리자용 기관 관리, 강좌 관리부터 사용자 수강 신청 및 마이페이지까지 평생학습센터의 주요 기능 개발</li><li>결제 및 환불 프로세스를 토스 API와 연동하여 처리</li><li>강좌 결제 시 면제 대상자의 비대면 자격 인증 서비스 API 연동을 위해 고객과 협의하여 KEY 요청 및 전체 프로세스 진행</li></ul>
+<h3>사용 기술 / 소스 관리 / 배포</h3><ul><li>Java, CUBRID, MyBatis, JSP, JavaScript, jQuery</li><li>SVN을 이용해 소스 관리</li><li>MobaXterm으로 운영 접속 후 소스배포</li></ul>
+<div class="note"><p>인천중구청의 평생학습센터 수강신청 프로세스에서 <strong>기관 관리, 강좌 관리, 수강 신청, 결제, 접수 취소 시 환불, 마이페이지 등 핵심 기능</strong>을 담당했습니다. 처음으로 주요 기능을 맡아 부담감이 있었지만, 오히려 중요한 핵심 기능을 맡아 꼼꼼하게 진행할 수 있었습니다.</p></div></div></dialog>
+<dialog id="p5" aria-labelledby="t5"><div class="dh"><p>무한정보기술, 2021.10 ~ 2022.11 (약 14개월)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t5">지하정보 통합분석시스템 구축(1단계) 용역</h2><p class="cl">발주사 : 서울시청</p>
 
-                                            <strong>4. 사용 기술 / 소스 관리 / 배포</strong>
-                                            <p class="ms-1">- Java, ORACLE, myBatis, JSP, JavaScript, jQuery</p>
-                                            <p class="ms-1">- Git을 이용해 소스 관리</p>
-                                            <p class="ms-1">- 칵테일 클라우드로 운영 배포</p>
-                                        </li>
-                                        <hr>
-                                        <li>
-                                            🍀무역의 날 행사를 위한 기능 고도화 프로젝트에서는 포상 신청서에 AI 맞춤법 검사와 AI 요약 기능을 추가하였으며,
-                                            네이버 클라우드와 연계하여 API를 호출하는 기능을 구현했습니다.
-                                            프로젝트 1차 오픈 후 로그를 확인하는 도중 OCR 기능이 네이버 클라우드와 연계하는 과정에서 <strong class="strongText">장애가 일어난 것을 확인하였고,
-                                            바로 조치를 한 것이 엄청난 경험으로 쌓이게 되었습니다.</strong>
-                                            또한, 반응형 웹으로 개발하여 퍼블리싱 관련 지식을 한층 더 확장하는 계기가 되었습니다.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 무역협회 끝 -->
 
-        <!-- 법무부 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal9" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal">
-                        <img src="assets/img/close-icon.svg" alt="Close modal" />
-                    </div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">전자여행허가(ETA)시스템 고도화 구축 사업</h3>
-                                    <p class="item-intro text-muted">발주사 : 법무부</p>
-                                    <p class="siteLink"><a href="https://www.k-eta.go.kr/portal/apply/index.do" target="_blank" rel="noopener"><i class="fas fa-external-link-alt me-1"></i>K-ETA 사이트 바로가기</a></p>
-                                    <p>이즈파크, 2024.09 ~ 2024.11(약 3개월)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. ETA 포탈 화면 기능 개발</strong>
-                                            <p class="ms-1">- 회원가입, 회원 정보 관리, 마이페이지, ETA 개별 신청 화면 등 다양한 화면 개발</p>
-                                            <p class="ms-1">- 프로시저 활용을 통한 성능 개선 및 로직 단순화</p>
-                                            <p class="ms-1">- 이미지 프레소, OCR 서비스 등 외부 업체와 협업하여 이미지 처리 및 텍스트 인식 기능 추가</p>
-                                            <p class="ms-1">- 반응형 웹 개발을 통해 다양한 디바이스에서 최적화된 화면 제공</p>
-                                            <p class="ms-1">- 고객과의 소통을 통해 사용자 맞춤형 기능 구현</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 사용 기술 / 소스 관리 / 배포</strong>
-                                            <p class="ms-1">- Java, ORACLE, myBatis, JSP, JavaScript, jQuery</p>
-                                            <p class="ms-1">- Git / SVN 을 이용해 소스 관리</p>
-                                        </li>
-                                        <hr>
-                                        <li>
-                                            🍀 외국인들이 입국 시 신청해야하는 ETA 개별 신청기능을 만들었습니다.
-                                            기존시스템에서 사용하던 로직 중 어렵고 불편한 내용이 있기에 <strong class="strongText">프로시저를 활용하여 성능개선</strong>을 하였습니다.
-                                            또한 OCR 판독, 이미지프레소 등을 사용하며 다양한 툴에 대한 지식을 습득하는 계기가 되었습니다.
-                                            ETA 신청 시 복잡하고 다양한 조건들이 많았으나, 고객과의 의사소통을 원활하게 해 쉽게 정리할 수 있었습니다.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 법무부 끝 -->
 
-        <!-- 스리랑카 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal10" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal">
-                        <img src="assets/img/close-icon.svg" alt="Close modal" />
-                    </div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">CenLottery 솔루션 개발 및<br>스리랑카 사업 적용</h3>
-                                    <p class="item-intro text-muted">자사 솔루션 개발 → 스리랑카 SLGI 사업 수주</p>
-                                    <div class="slider" aria-label="프로젝트 화면">
-                                        <img src="assets/img/portfolio/10/10-1.png" alt="프로젝트 화면 10-1" loading="lazy"/>
-                                        <img src="assets/img/portfolio/10/10-2.png" alt="프로젝트 화면 10-2" loading="lazy"/>
-                                        <img src="assets/img/portfolio/10/10-3.png" alt="프로젝트 화면 10-3" loading="lazy"/>
-                                        <img src="assets/img/portfolio/10/10-4.png" alt="프로젝트 화면 10-4" loading="lazy"/>
-                                    </div>
-                                    <p>아이티센엔텍, 2025.06 ~ 2026.12</p>
-                                    <p class="projectFlow">자사 복권 솔루션 <strong>CenLottery</strong> 개발에 참여했고,<br>이 솔루션으로 <strong>스리랑카 SLGI 사업</strong>을 수주해 현지 서비스 구축까지 이어서 진행했습니다.</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. 사용자 포탈 및 관리자 기능 개발</strong>
-                                            <p class="ms-1">- React와 Spring Boot 기반 사용자 포탈 및 관리자 화면·API 개발</p>
-                                            <p class="ms-1">- 회원 정보 관리, 구매·당첨 이력 조회 및 이메일 인증 기능 개발</p>
-                                            <p class="ms-1">- 게임·회차 관리, 당첨금 지급 상태 및 지급기한 만료 처리 기능 개발</p>
-                                            <p class="ms-1">- i18next 기반 다국어 적용 및 공통 컴포넌트를 활용한 화면 구성</p>
-                                            <div class="mb-2"></div>
+<h3>제안서 작성</h3><ul><li>공동 조사 분담금과 관련된 파트 작성</li></ul>
+<h3>화면 기능 개발</h3><ul><li>총예산을 기준으로 주관 부서, 연장, 도로, 가중치, 안전 점검 점유율 등을 비교하여 공동 조사 분담금 산출</li><li>지하시설물 중점관리대상 지정 및 정비계획 관련 개발</li><li>자치구 관리자가 사용하는 자치구별 연도별 안전점검, 중점관리대상, 지반침하위험도평가 통계, 협의기관이 사용하는 연도별 분담금 통계 기능 개발</li></ul>
+<h3>사용 기술 / 소스 관리</h3><ul><li>Java, PostgreSQL, iBATIS, JSP, JavaScript, jQuery</li><li>SVN을 이용해 소스 관리</li></ul>
+<div class="note"><p>서울시 도로관리과에서 주관하는 지하정보 통합 분석 프로젝트에 참여했습니다. 다른 회사와의 첫<strong> 협업 프로젝트</strong>로서 제안서 작성부터 프로젝트 완료 보고까지 전반적인 회의에 참여할 기회를 가졌습니다.</p><p>이 경험을 통해 기능 개발 시 전체 프로세스를 이해하는 것이 중요하다는 것을 깨달았습니다.</p></div></div></dialog>
+<dialog id="p4" aria-labelledby="t4"><div class="dh"><p>무한정보기술, 2021.09 ~ 2021.10(약 2개월)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t4">토공작업 자동화를 위한 양방향 실시간 3D 측량정보를 제공하는 스마트 건설기계 연동형 드론측량 시스템</h2><p class="cl">발주사 : 산자부</p>
 
-                                            <strong>2. 인증 및 세션 관리</strong>
-                                            <p class="ms-1">- JWT와 Redis 기반 인증·세션 관리 및 미사용 시간에 따른 세션 만료 처리</p>
-                                            <p class="ms-1">- Access Token 만료 시 자동 갱신 및 동시 요청에 대한 갱신 요청 직렬화 처리</p>
-                                            <p class="ms-1">- 중복 로그인, 세션 만료 등 인증 오류 유형별 공통 처리 구현</p>
-                                            <p class="ms-1">- 부모창과 게임 팝업 간 postMessage를 활용한 인증 토큰 전달 및 갱신 처리</p>
-                                            <div class="mb-2"></div>
 
-                                            <strong>3. 예치금 및 외부 결제 연동</strong>
-                                            <p class="ms-1">- 예치금 충전·출금 관련 화면 및 API 개발</p>
-                                            <p class="ms-1">- 사용 가능 금액, 출금 가능 금액 및 미가용 금액 조회와 거래 이력 관리</p>
-                                            <p class="ms-1">- WEBXPAY 결제 연동 및 Redis를 활용한 결제 요청 정보 관리</p>
-                                            <div class="mb-2"></div>
 
-                                            <strong>4. 게임 통계 및 운영 지원 기능 개발</strong>
-                                            <p class="ms-1">- 게임 진행 상태에 따른 조회 주기 조정 및 회차별 추첨 결과 조회 기능 개발</p>
-                                            <p class="ms-1">- 추첨번호 출현 빈도 차트와 숫자선택·숫자합 유형별 통계 화면 개발</p>
-                                            <p class="ms-1">- 배치 스케줄과 실행 이력을 조회하여 예정·완료·실패·미실행 상태를 확인하는 관리자 화면 및 조회 API 개발</p>
-                                            <p class="ms-1">- Apache POI를 활용한 회차별 판매·당첨·정산 검증용 Excel 다운로드 기능 개발</p>
-                                            <div class="mb-2"></div>
+<h3>화면 기능 개발</h3><ul><li>드론 센서로 측정한 데이터를 보여주는 화면 개발</li></ul>
+<h3>사용 기술 / 소스 관리</h3><ul><li>Java, PostgreSQL, MyBatis, JSP, JavaScript, jQuery</li><li>SVN을 이용해 소스 관리</li></ul>
+</div></dialog>
+<dialog id="p3" aria-labelledby="t3"><div class="dh"><p>무한정보기술, 2020.04 ~ 2021.09(약 18개월)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t3">ICT기술기반 도로관리 Total 플랫폼</h2><p class="cl">발주사 : 산자부</p>
 
-                                            <strong>5. 사용 기술 / 소스 관리 / 배포 환경</strong>
-                                            <p class="ms-1">- Frontend : React, JavaScript, Vite, MUI, TanStack Query, react-hook-form, i18next</p>
-                                            <p class="ms-1">- Backend / DB : Java, Spring Boot, Spring Security, MyBatis, PostgreSQL, Redis</p>
-                                            <p class="ms-1">- Excel 생성 : Apache POI</p>
-                                            <p class="ms-1">- 소스 관리 / 배포 환경 : GitLab, Jenkins, Docker, AWS EKS</p>
-                                        </li>
-                                        <hr>
-                                        <li>
-                                            🍀 MSA 기반 복권 솔루션에서
-                                            <strong class="strongText">사용자 포탈과 관리자 화면부터 인증·세션, 예치금, 게임 운영 기능까지 프론트엔드와 백엔드를 함께 개발</strong>했습니다.
-                                            <br><br>
-                                            토큰 갱신 시 발생하는 동시 요청과 게임 팝업의 인증 연동을 다루며,
-                                            개별 화면뿐 아니라 여러 서비스와 화면이 연결되는 전체 흐름을 고려하는 경험을 쌓았습니다.
-                                            또한 예치금 거래 이력, 배치 미실행 모니터링, 정산 검증 기능을 개발하며
-                                            <strong class="strongText">데이터의 정확성과 운영 과정에서의 추적 가능성</strong>을 고려하는 역량을 키웠습니다.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 스리랑카 끝 -->
 
-        <!-- AIA생명 시작 -->
-        <div class="portfolio-modal modal fade" id="portfolioModal11" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content overflowAuto">
-                    <div class="close-modal" data-bs-dismiss="modal">
-                        <img src="assets/img/close-icon.svg" alt="Close modal" />
-                    </div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8 mxHeight825">
-                                <div class="modal-body">
-                                    <h3 class="text-uppercase">I&amp;W Modernization 프로젝트</h3>
-                                    <p class="item-intro text-muted">고객사 : AIA생명</p>
-                                    <p>아이티센엔텍, 2026.12 ~ 2027.11 (예정)</p>
-                                    <hr>
-                                    <ul class="list-inline textLeft">
-                                        <li>
-                                            <strong>1. 시스템 전환</strong>
-                                            <p class="ms-1">- 프레임워크 전환 : ProWorks → Spring Boot</p>
-                                            <p class="ms-1">- DB 전환 : Oracle → PostgreSQL</p>
-                                            <div class="mb-2"></div>
-                                            <strong>2. 담당 업무</strong>
-                                            <p class="ms-1">- POS(보험계약 관리) 업무 백엔드 개발</p>
-                                            <div class="mb-2"></div>
-                                            <strong>3. 사용 기술</strong>
-                                            <p class="ms-1">- Java, Spring Boot, PostgreSQL</p>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- AIA생명 끝 -->
 
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+<h3>화면 설계</h3><ul><li>시공 현장지원 시스템 화면 및 DB 설계</li></ul>
+<h3>화면 기능 개발</h3><ul><li>아스팔트 혼합물 품질 관리 시스템, 시공 품질 관리 시스템, 시공지침 서비스, 시공 품질 종합 통계 시스템 개발</li><li>Apache Cordova를 사용하여 Hybrid App 기반 시공 현장 시스템 개발</li><li>클립소프트 리포팅 툴을 활용한 공사별 보고서 기능 구현</li><li>블랙아이스 센서에서 수신한 코드값이 설정된 기준 이하로 떨어질 경우, 담당 공무원에게 즉시 알림톡이 전송되는 기능을 구현</li></ul>
+<h3>연구노트 작성</h3><ul><li>시공지침 서비스 개발 과정 연구노트 작성</li></ul>
+<h3>사용 기술 / 소스 관리</h3><ul><li>Java, PostgreSQL, MyBatis, JSP, JavaScript, jQuery</li><li>SVN을 이용해 소스 관리</li></ul>
+<div class="note"><p>도로관리 빅데이터 시스템을 기반으로 한 연구 과제에서 총 9개의 프로젝트 중 4개를 개발했습니다. 연구 노트를 작성하며 프로젝트를 체계적으로 정리하고 개발할 수 있었습니다. 특히 통계 서비스 개발 중 쿼리 작성의 중요성을 느끼며 <strong>쿼리 정리 능력</strong>을 기를 수 있는 계기가 되었습니다.</p></div></div></dialog>
+<dialog id="p2" aria-labelledby="t2"><div class="dh"><p>무한정보기술, 2020.03 ~ 2020.04(약 2개월)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t2">GS건설 영농형 태양광발전 영업지원 시스템 구축을 위한 GIS엔진 도입</h2><p class="cl">발주사 : GS건설</p>
 
-    </body>
-</html>
+
+
+<h3>유지보수</h3><ul><li>화면 유지보수 진행</li></ul>
+<h3>사용 기술</h3><ul><li>Java, Microsoft SQL Server, MyBatis, JSP, JavaScript, jQuery</li></ul>
+</div></dialog>
+<dialog id="p1" aria-labelledby="t1"><div class="dh"><p>무한정보기술, 2020.01 ~ 2020.05 (약 5개월)</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t1">도로관리 빅데이터시스템 구축 용역</h2><p class="cl">발주사 : 서울시청</p>
+
+
+
+<h3>유지보수</h3><ul><li>화면 유지보수 진행</li><li>도로의 아스팔트 균열을 예측해 몇 년 후에 도로 공사를 해야 하는지에 대한 프로시저 분석</li></ul>
+<h3>사용 기술</h3><ul><li>Java, Oracle, iBATIS, JSP, JavaScript, jQuery</li></ul>
+<div class="note"><p>학교 졸업 후 사회에서의 첫 프로젝트로 간단한 버튼 옮기기부터 기능추가까지 진행했습니다.</p></div></div></dialog>
+<script>{
+const $=s=>[...document.querySelectorAll(s)];
+$('[data-open]').forEach(b=>b.onclick=()=>{const d=document.getElementById(b.dataset.open);d.showModal();d.scrollTop=0;document.documentElement.style.overflow='hidden'});
+$('dialog').forEach(d=>{d.onclick=e=>{if((e.target===d&&e.clientX<d.getBoundingClientRect().left)||e.target.closest('[data-close]'))d.close()};d.onclose=()=>{document.documentElement.style.overflow=''}});
+$('[data-f]').forEach(b=>b.onclick=()=>{$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('article').forEach(a=>a.hidden=!!b.dataset.f&&a.dataset.co!==b.dataset.f)});
+const ix=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1},n=new Date(),now=n.getFullYear()*12+n.getMonth();
+const t=$('#jobs li').reduce((a,l)=>a+Math.max(0,(l.dataset.end?ix(l.dataset.end):now)-ix(l.dataset.start)+1),0);
+document.getElementById('total').textContent=Math.floor(t/12)+'년'+(t%12?' '+t%12+'개월':'');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');e.target.classList.remove('wait');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+$('.band h2,.gantt li,.sol button,article,.sk p,.two ul').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('wait');io.observe(e)}});
+}
+}</script></body></html>

@@ -32,7 +32,7 @@ dl{display:flex;flex-wrap:wrap;gap:16px 48px;margin:0}dt{font-size:13px}dd{margi
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
 .f{display:flex;flex-wrap:wrap;gap:8px}.f button{background:#fff;border:1px solid #b9c5dc;border-radius:99px;min-height:44px;padding:0 18px}.f [aria-pressed=true]{background:var(--point);border-color:var(--point);color:#fff;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;margin-top:48px}
-article{grid-column:span 3}article.txt:first-child{grid-column:1/-1}.txt:first-child .tech{display:none}.txt:first-child button{min-height:210px;background:var(--tint);border-color:#c3d0e8}.txt:first-child :is(.meta,.tech,.cl){color:#4b5872}article[hidden]{display:none}
+article{grid-column:span 3}article.txt:first-child,.wide{grid-column:1/-1}.txt:first-child .tech{display:none}.txt:first-child button{min-height:210px;background:var(--tint);border-color:#c3d0e8}.txt:first-child :is(.meta,.tech,.cl){color:#4b5872}article[hidden]{display:none}
 article button{width:100%;height:100%;background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;align-items:stretch}
 .shot{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#fff;border:1px solid var(--line);margin-bottom:20px}.shot img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 article button:hover img{transform:scale(1.03)}article button:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
@@ -63,10 +63,11 @@ article{grid-column:1/-1}.txt button{min-height:0}.two{grid-template-columns:1fr
 <dl><div><dt>총 경력</dt><dd id="total">6년 6개월</dd></div><div><dt>이메일</dt><dd style="font-size:16px;line-height:1.65"><a href="mailto:kimwldbs1998@naver.com">kimwldbs1998@naver.com</a></dd></div><div><dt>블로그</dt><dd style="font-size:16px;line-height:1.65"><a href="https://kimwldbs1998.tistory.com/" target="_blank" rel="noopener">kimwldbs1998.tistory.com</a></dd></div></dl></div>
 <img src="assets/img/yun-small.jpg" alt="김지윤"></div></header>
 <section class="band" id="about"><div class="in two"><div><h2>경력</h2><ul id="jobs"><li data-start="2025-06">2025.06 ~ 재직 중 아이티센엔텍</li><li data-start="2022-12" data-end="2024-11">2022.12 ~ 2024.11 이즈파크</li><li data-start="2020-01" data-end="2022-11">2020.01 ~ 2022.11 무한정보기술</li></ul></div><div><h2>학력</h2><ul><li>2016.03 ~ 2020.02 한양여자대학교 정보경영과 졸업</li><li>2020.02 ~ 2020.08 학점은행제 컴퓨터공학 학사</li><li>2021.03 ~ 2023.02 인천대학교 정보기술대학원 컴퓨터학과 졸업</li></ul></div><div><h2>자격증</h2><ul><li>2026.12 SQL 개발자(SQLD)<small>한국데이터산업진흥원</small></li><li>2020.09 지도제작기능사<small>한국산업인력공단</small></li><li>2016.12 전산회계 2급<small>한국세무사회</small></li></ul></div></div></section>
-<section class="band pale" id="skills"><div class="in"><h2>기술</h2><div class="sk"><h3>Frontend</h3><p><code>React</code><code>JavaScript</code><code>TanStack Query</code><code>jQuery</code><code>JSP</code><code>HTML</code><code>CSS</code></p><h3>Backend</h3><p><code>Java</code><code>Spring Boot</code><code>Spring Security</code><code>JWT</code><code>eGovFrame</code><code>MyBatis</code></p><h3>Database / Cache</h3><p><code>PostgreSQL</code><code>Oracle</code><code>CUBRID</code><code>MS SQL Server</code><code>Redis</code></p><h3>Infra / 협업</h3><p><code>Docker</code><code>AWS EKS</code><code>Jenkins</code><code>GitLab</code><code>Git</code><code>SVN</code></p><h3>개발 도구</h3><p><code>IntelliJ IDEA</code><code>WebStorm</code><code>Eclipse</code><code>STS</code></p></div></div></section>
+<section class="band pale" id="skills"><div class="in"><h2>기술</h2><div class="sk"><h3>Frontend</h3><p><code>React</code><code>JavaScript</code><code>TanStack Query</code><code>jQuery</code><code>JSP</code><code>HTML</code><code>CSS</code></p><h3>Backend</h3><p><code>Java</code><code>Spring Boot</code><code>Spring Security</code><code>JWT</code><code>eGovFrame</code><code>MyBatis</code></p><h3>Database / Cache</h3><p><code>PostgreSQL</code><code>Oracle</code><code>CUBRID</code><code>MS SQL Server</code><code>Redis</code></p><h3>Infra / 협업</h3><p><code>Docker</code><code>AWS EKS</code><code>Jenkins</code><code>GitLab</code><code>Git</code><code>SVN</code></p><h3>AI 활용</h3><p><code>Claude Code</code><code>AI 개발 하네스 구성</code></p><h3>개발 도구</h3><p><code>IntelliJ IDEA</code><code>WebStorm</code><code>Eclipse</code><code>STS</code></p></div></div></section>
 <section class="band" id="career"><div class="in"><h2>2020년부터 이어 온 프로젝트</h2>
 <div class="axis" aria-hidden="true"><span></span><div><span>20년</span><span>21년</span><span>22년</span><span>23년</span><span>24년</span><span>25년</span><span>26년</span><span>27년</span></div><span></span></div>
 <ul class="gantt"><li><button type="button" data-open="p11"><span class="gn">AIA생명 I&amp;W Modernization 프로젝트</span><span class="gt"><i class="plan" style="left:86.46%;width:12.50%"></i></span><span class="gp">2026.12 ~ 진행 중</span></button></li>
+<li><button type="button" data-open="p12"><span class="gn">클로잇-ENT AI 코딩 TF · 숫자선택 게임 개발</span><span class="gt"><i class="plan" data-from="79" style="left:82.29%;width:5.21%"></i></span><span class="gp">2026.08 ~ 진행 중</span></button></li>
 <li><button type="button" data-open="p10"><span class="gn">CenLottery 솔루션 개발 및 스리랑카 사업 적용</span><span class="gt"><i class="" style="left:67.71%;width:19.79%"></i></span><span class="gp">2025.06 ~ 2026.12</span></button></li>
 <li><button type="button" data-open="p9"><span class="gn">전자여행허가(ETA)시스템 고도화 구축 사업</span><span class="gt"><i class="" style="left:58.33%;width:3.13%"></i></span><span class="gp">2024.09 ~ 2024.11</span></button></li>
 <li><button type="button" data-open="p8"><span class="gn">AI기술활용 회원서비스 고도화사업</span><span class="gt"><i class="" style="left:54.17%;width:5.21%"></i></span><span class="gp">2024.05 ~ 2024.09</span></button></li>
@@ -78,6 +79,9 @@ article{grid-column:1/-1}.txt button{min-height:0}.two{grid-template-columns:1fr
 <li><button type="button" data-open="p2"><span class="gn">GS건설 영농형 태양광발전 영업지원 시스템 구축을 위한 GIS엔진 도입</span><span class="gt"><i class="" style="left:2.08%;width:2.08%"></i></span><span class="gp">2020.03 ~ 2020.04</span></button></li>
 <li><button type="button" data-open="p1"><span class="gn">도로관리 빅데이터시스템 구축</span><span class="gt"><i class="" style="left:0.00%;width:5.21%"></i></span><span class="gp">2020.01 ~ 2020.05</span></button></li></ul></div></section>
 <section class="band pale" id="solved"><div class="in"><h2>직접 해결한 문제</h2><div class="sol">
+<button type="button" data-open="p12"><b>동시에 들어온 같은 가입 요청</b><span>요청마다 고유키를 부여하고 업무 처리와 한 트랜잭션으로 묶었습니다. 같은 요청 10건을 동시에 보내도 계정이 1개만 생성되는 것을 테스트로 확인했습니다.</span><code>Idempotency-Key</code><code>PostgreSQL</code></button>
+<button type="button" data-open="p12"><b>오류 없이 빠진 DB 마이그레이션</b><span>Spring Boot 4.1 업그레이드를 미리 시험하다가, 앱은 정상인데 테이블이 만들어지지 않는 문제를 찾아 원인인 의존성 구성을 고쳤습니다.</span><code>Spring Boot</code><code>Flyway</code></button>
+<button type="button" data-open="p12"><b>동시 로그인과 비밀번호 시도</b><span>세션 교체와 실패 횟수 집계를 Redis Lua 스크립트로 묶어, 요청이 몰려도 순서가 섞이지 않게 했습니다.</span><code>Redis</code><code>Lua</code><code>JWT</code></button>
 <button type="button" data-open="p10"><b>동시에 몰리는 토큰 갱신 요청</b><span>Access Token이 만료되면 자동으로 갱신하고, 동시에 들어온 요청의 갱신은 직렬화해 처리했습니다.</span><code>JWT</code><code>Redis</code><code>Spring Security</code></button>
 <button type="button" data-open="p8"><b>1차 오픈 후 발생한 OCR 연계 장애</b><span>실시간 로그를 모니터링하다가 네이버 클라우드 OCR 연계 장애를 찾아 원인을 분석하고 조치했습니다.</span><code>Java</code><code>OCR API</code></button>
 <button type="button" data-open="p7"><b>평가 시스템의 쿼리 성능</b><span>Query Plan으로 쿼리 성능을 분석하고 최적화했습니다.</span><code>Oracle</code><code>MyBatis</code></button>
@@ -87,6 +91,7 @@ article{grid-column:1/-1}.txt button{min-height:0}.two{grid-template-columns:1fr
 <button type="button" data-open="p11">
 
 <span class="meta">2026.12 ~ 진행 중 · 아이티센엔텍</span><span class="t" role="heading" aria-level="3">AIA생명 I&amp;W Modernization 프로젝트</span><span class="cl">고객사 : AIA생명</span><span class="mig"><span><small>프레임워크</small><code>ProWorks</code> → <code>Spring Boot</code></span><span><small>데이터베이스</small><code>Oracle</code> → <code>PostgreSQL</code></span><span><small>담당</small>POS(보험계약 관리) 백엔드</span></span><span class="tech"></span></button></article>
+<article class="txt wide" data-co="아이티센엔텍"><button type="button" data-open="p12"><span class="meta">2026.08 ~ 진행 중 · 아이티센엔텍</span><span class="t" role="heading" aria-level="3">클로잇-ENT AI 코딩 TF · 숫자선택 게임 개발</span><span class="cl">사내 프로젝트 · 총 7명(기획 3명, 개발 3명, 지원 1명)</span><span class="todo"><span>인증·회원과 추첨 결과 조회를 백엔드 API부터 React 화면까지 개발</span><span>중복 요청 차단, 금액 계산 공통 모듈 개발</span><span>백엔드를 Java 25, Spring Boot 4.1로 업그레이드</span><span>팀이 함께 쓰는 AI 개발 하네스와 규칙 초기 구성</span></span><span class="tech"><code>Claude Code</code><code>Java 25</code><code>Spring Boot 4.1</code><code>React 19</code><code>PostgreSQL</code><code>Redis</code><code>Docker</code></span></button></article>
 <article class="txt" data-co="아이티센엔텍">
 <button type="button" data-open="p10">
 
@@ -139,6 +144,16 @@ article{grid-column:1/-1}.txt button{min-height:0}.two{grid-template-columns:1fr
 <h3>담당 업무</h3><ul><li>POS(보험계약 관리) 업무 백엔드 개발</li></ul>
 <h3>사용 기술</h3><ul><li>Java, Spring Boot, PostgreSQL</li></ul>
 </div></dialog>
+<dialog id="p12" aria-labelledby="t12"><div class="dh"><p>아이티센엔텍, 2026.08 ~ 진행 중</p><button type="button" class="x" data-close>닫기</button></div>
+<div class="db"><h2 id="t12">클로잇-ENT AI 코딩 TF · 숫자선택 게임 개발</h2><p class="cl">사내 프로젝트 · 총 7명(기획 3명, 개발 3명, 지원 1명)</p>
+<p class="flow">번호를 골라 구매하고, 10분 주기로 추첨·정산 결과를 확인하는 게임을 <strong>AI 협업 방식</strong>으로 개발하고 있습니다. 현재 사내 개발 서버에 배포한 단계입니다.</p>
+<h3>담당 업무</h3><ul><li>로그인·로그아웃·토큰 재발급·세션 연장 API와 로그인 화면 개발</li><li>회원가입, 내 정보 조회, 개인정보 마스킹 API와 화면 개발</li><li>중복 요청 차단, 금액 계산, 데이터 소유자 검사 공통 모듈 개발</li><li>회차별 추첨 결과 조회 API와 화면 개발</li><li>백엔드 업그레이드 : Java 17 → 25, Spring Boot 3.4 → 4.1, Gradle 8 → 9</li></ul>
+<h3>동시 요청에도 안전한 로그인·세션</h3><ul><li>JWT와 Redis 세션을 함께 사용해 로그아웃과 다른 곳 로그인을 즉시 반영</li><li>세션 교체, 실패 횟수 증가, 계정 잠금을 각각 Redis Lua 스크립트로 묶어 처리</li><li>Refresh Token은 해시만 저장하고 재발급할 때마다 교체</li><li>동시 로그인 상황을 자동 테스트로 검증</li></ul>
+<h3>중복 요청 차단 공통 모듈</h3><ul><li>화면이 요청마다 고유키를 보내고, 서버는 같은 키를 한 번만 처리</li><li>고유키 저장과 업무 처리를 같은 DB 트랜잭션으로 묶어, 실패하면 다시 시도할 수 있게 구현</li><li>같은 가입 요청 10건을 동시에 보내도 계정이 1개만 생성되는 것을 테스트로 확인</li></ul>
+<h3>Java 25 · Spring Boot 4.1 업그레이드</h3><ul><li>저장소 밖 사본에서 먼저 올려 보며 영향 범위 분석</li><li>오류 없이 DB 마이그레이션만 빠지는 문제를 발견 (사전 시험에서 테스트 111건 중 76건 실패)</li><li>테스트 기대값을 바꾸지 않고 원인인 Flyway 의존성 구성을 수정</li><li>업그레이드 뒤 백엔드 전체 테스트 155건 통과, 개발 서버 배포</li></ul>
+<h3>AI 개발 하네스 초기 구성</h3><ul><li>사내 개발 방법론을 바탕으로, AI가 정해진 규칙 안에서 작업하도록 프로젝트에 맞게 하네스를 구성·통합</li><li>공통 규칙과 백엔드·프론트엔드·배치별 규칙 작성</li><li>위험 명령, 외부 전송, 비밀값 노출, 보호 파일 수정을 자동으로 막는 훅과 읽기 전용 리뷰 에이전트 배치</li><li>차단 규칙 통제 시험 63건에서 불일치 0건</li></ul>
+<h3>사용 기술</h3><ul><li>Backend / DB : Java 25, Spring Boot 4.1, Spring Security, MyBatis, Flyway, PostgreSQL, Redis</li><li>Frontend : React 19, JavaScript, Vite, Vitest, React Testing Library</li><li>AI / 환경 : Claude Code, Docker, GitHub Actions</li></ul>
+<div class="note"><p>AI에게 구현을 맡기되 <strong>설계 결정과 최종 확인은 직접</strong> 했습니다. 요구사항, 테스트, 독립 리뷰를 연결한 절차로 AI가 만든 코드의 품질을 관리했습니다.</p></div></div></dialog>
 <dialog id="p10" aria-labelledby="t10"><div class="dh"><p>아이티센엔텍, 2025.06 ~ 2026.12</p><button type="button" class="x" data-close>닫기</button></div>
 <div class="db"><h2 id="t10">CenLottery 솔루션 개발 및 스리랑카 사업 적용</h2><p class="cl">자사 솔루션 개발 → 스리랑카 SLGI 사업 수주</p>
 
@@ -235,6 +250,7 @@ $('dialog').forEach(d=>{d.onclick=e=>{if((e.target===d&&e.clientX<d.getBoundingC
 $('[data-f]').forEach(b=>b.onclick=()=>{$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('article').forEach(a=>a.hidden=!!b.dataset.f&&a.dataset.co!==b.dataset.f)});
 const ix=s=>{const[y,m]=s.split('-').map(Number);return y*12+m-1},n=new Date(),now=n.getFullYear()*12+n.getMonth();
 const t=$('#jobs li').reduce((a,l)=>a+Math.max(0,(l.dataset.end?ix(l.dataset.end):now)-ix(l.dataset.start)+1),0);
+$('[data-from]').forEach(b=>b.style.width=Math.max(1,Math.min(96,now-24240+1)-b.dataset.from)/96*100+'%');
 document.getElementById('total').textContent=Math.floor(t/12)+'년'+(t%12?' '+t%12+'개월':'');
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');e.target.classList.remove('wait');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
